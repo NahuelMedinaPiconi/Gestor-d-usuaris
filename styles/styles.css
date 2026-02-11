@@ -1,0 +1,120 @@
+:root {
+	--delete-button: #fe0000;
+	--delete-button-done: #db3c42;
+	--task-done: #d3e5ec;
+	--add-button: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+	--background: linear-gradient(to right, #77e3d7 0%, #9cafe5 100%);;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background: var(--background);
+	color: white;
+
+}
+
+h1 {
+	font-family: sans-serif;
+	font-size: 60px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3)
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	margin: 10px;
+}
+
+.flex {
+	display: flex;
+}
+
+.flex-align-center {
+	align-items: center;
+}
+
+.add-button {
+	background: var(--add-button);
+	border: 0;
+	border-radius: 6px;
+	height: 50px;
+	width: 50px;
+}
+
+.add-button:hover {
+	background: 0;
+	background-color: #4facfe;
+}
+
+.category-button {
+	background-color: white;
+	border: 3px solid #EE2EFF;
+	border-radius: 10px;
+	height: 50px;
+	width: 70px;
+}
+
+.category-button:hover {
+	background-color: lightgray;
+}
+
+.categories {
+	display: flex;
+	justify-content: space-around;
+}
+
+.delete-button-all {
+	background-color: var(--delete-button);
+	border: 0;
+	border-radius: 10px;
+	height: 50px;
+	width: 300px;
+	margin-top: 20px;
+}
+
+.delete-button-all:hover {
+	background-color: var(--delete-button-done);
+}
+
+.delete-button {
+	background-color: var(--delete-button);
+	border: 0;
+	border-radius: 6px;
+	height: 50px;
+	width: 50px;
+}
+
+.delete-button:hover {
+	background-color: var(--delete-button-done);
+}
+
+.check-button {
+	width: 30px;
+	height: 30px;
+}
+
+.basic-task {
+	border: 0;
+	border-radius: 6px;
+	width: 300px;
+	height: 40px;
+	padding: 5px;
+	margin-bottom: 5px;
+	font-size: 18px;
+	background-color: white;
+	color: black;
+}
+
+.done-task {
+	background-color: var(--task-done);
+}
+
+.done-delete-button {
+	background-color: var(--delete-button-done);
+}
+
+.task-name {
+	margin-left: 10px;
+}
