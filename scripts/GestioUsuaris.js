@@ -30,4 +30,13 @@ export default class GestioUsuaris {
         });
         return cadenaUsuaris;
     }
+
+    comprobarRepetit(name, email) {
+        for (let i = 0; i < this._llistaUsuaris.length; i++) {
+            if (this._llistaUsuaris[i].nom == name && this._llistaUsuaris[i].email == email) {
+                return false;
+            }
+        }
+        return true;
+    }
 }

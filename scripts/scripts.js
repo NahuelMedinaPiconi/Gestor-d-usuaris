@@ -8,7 +8,12 @@ afegirButton.addEventListener("submit", function(event) {
 	event.preventDefault();
 	let name = document.getElementById("nomPlace")
 	let email = document.getElementById("emailPlace")
-	gestio.addUser(name.value, email.value);
+	if (gestio.comprobarRepetit(name.value.trim(), email.value) == true) {
+		gestio.addUser(name.value.trim(), email.value);
+	} else {
+		alert("Aquest usuari està repetit!");
+		return;
+	}
 	name.value = "";
 	email.value = "";
 
@@ -38,47 +43,9 @@ function carregarUsuaris() {
 			carregarUsuaris();
 		})
 
-		let done = false;
-
 		li.appendChild(p);
 		li.appendChild(button);
 
 		total.appendChild(li);
 	})
 }
-
-
-carregarButton.addEventListener("click", function() {
-	let cadenaUsuaris = gestio.printUsers();
-	let total = document.getElementById("llistaUsuaris")
-	total.innerHTML = "";
-	cadenaUsuaris.forEach((valor, index) => {
-		
-		let li = document.createElement("li");
-		let p = document.createElement("p");
-		let button = document.createElement("button");
-
-		p.classList.add("text-instancia");
-		li.classList.add("instancia", "flex");
-		button.classList.add("eliminar-button");
-
-		p.textContent = valor;
-		button.textContent = "-";
-
-		button.addEventListener("click", function(event) {
-			if (!done) {
-				gestio.delUser(gestio.llistaUsuaris[index].nom);
-				p.style.textDecoration = "line-through"
-				done = true;
-			}
-		})
-
-		let done = false;
-
-		li.appendChild(p);
-		li.appendChild(button);
-
-		total.appendChild(li);
-	})
-})
-
