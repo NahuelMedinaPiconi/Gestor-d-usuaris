@@ -23,7 +23,6 @@ h1 {
 
 form {
 	display: flex;
-	flex-direction: column;
 	margin: 10px;
 }
 
@@ -31,90 +30,23 @@ form {
 	display: flex;
 }
 
-.flex-align-center {
+.instancia {
 	align-items: center;
-}
-
-.add-button {
-	background: var(--add-button);
-	border: 0;
-	border-radius: 6px;
-	height: 50px;
-	width: 50px;
-}
-
-.add-button:hover {
-	background: 0;
-	background-color: #4facfe;
-}
-
-.category-button {
-	background-color: white;
-	border: 3px solid #EE2EFF;
-	border-radius: 10px;
-	height: 50px;
-	width: 70px;
-}
-
-.category-button:hover {
-	background-color: lightgray;
-}
-
-.categories {
-	display: flex;
-	justify-content: space-around;
-}
-
-.delete-button-all {
-	background-color: var(--delete-button);
-	border: 0;
-	border-radius: 10px;
-	height: 50px;
-	width: 300px;
-	margin-top: 20px;
-}
-
-.delete-button-all:hover {
-	background-color: var(--delete-button-done);
-}
-
-.delete-button {
-	background-color: var(--delete-button);
-	border: 0;
-	border-radius: 6px;
-	height: 50px;
-	width: 50px;
-}
-
-.delete-button:hover {
-	background-color: var(--delete-button-done);
-}
-
-.check-button {
-	width: 30px;
-	height: 30px;
-}
-
-.basic-task {
-	border: 0;
-	border-radius: 6px;
-	width: 300px;
+	justify-content: space-between;
+	width: 400px;
 	height: 40px;
-	padding: 5px;
-	margin-bottom: 5px;
-	font-size: 18px;
 	background-color: white;
+	padding: 10px;
+	margin: 10px;
+}
+
+.text-instancia {
+	font-size: 18px;
 	color: black;
 }
 
-.done-task {
-	background-color: var(--task-done);
-}
-
-.done-delete-button {
-	background-color: var(--delete-button-done);
-}
-
-.task-name {
-	margin-left: 10px;
+.eliminar-button {
+	width: 35px;
+	height: 35px;
+	background-color: red;
 }

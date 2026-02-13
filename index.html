@@ -3,37 +3,29 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="TODO list">
-        <meta name="keywords" content="TODO list example">
+        <meta name="description" content="Gestor d'Usuaris">
+        <meta name="keywords" content="Gestor d'Usuaris">
         <meta name="author" content="Nahuel Medina">
         <meta name="robots" content="index, follow">
-        <meta property="og:title" content="TODO">
-        <meta property="og:description" content="TODO list">
+        <meta property="og:title" content="Gestor d'Usuaris">
+        <meta property="og:description" content="Gestor d'Usuaris">
         <meta property="og:image" content="imatge.jpg">
         <meta property="og:url" content="https://www.exemple.com">
-        <title>TODO</title>
+        <title>Gestor d'Usuaris</title>
         <link rel="stylesheet" type="text/css" href="styles/styles.css">
-        <script src="scripts/scripts.js"></script>
     </head>
     <body>
-        <h1>Todo List</h1>
-        <section>
-            <form>
-                <article>
-                    <input maxlength="30" type="text" id="newTask" class="basic-task" placeholder="Add New Todo" required>
-                    <button type="button" onclick="addTask()"class="add-button">Add</button>
-                </article>
-            </form>
-            <form>
-                <article class="categories">
-                    <button type="button" onclick="changeCategory(0)" class="category-button">Todo</button>
-                    <button type="button" onclick="changeCategory(1)" class="category-button">Important</button>
-                    <button type="button" onclick="changeCategory(2)" class="category-button">Objectives</button>
-                </article>
-            </form>
-        </section>
-        <section id="tasksPlace">
-        </section>
-        <button onclick="deleteCategory()" class="delete-button-all">Delete all from this category</button>
+        <h1>Gestor d'Usuaris</h1>
+        <button id="carregarUsuaris">Carregar Usuaris</button>
+        <h2>Llista d'Usuaris</h2>
+        <ul id="llistaUsuaris">
+        </ul>
+        <h2>Afegir un usuari</h2>
+        <form id="afegirButton" class="flex">
+            <input id="nomPlace" placeholder="Nom" type="text" required>
+            <input id="emailPlace" placeholder="Email" type="email" required>
+            <button type="submit">Afegir</button>
+        </form>
     </body>
+    <script type="module" src="scripts/scripts.js"></script>
 </html>

@@ -1,118 +1,84 @@
-let tasks = [];
-let category = 0;
+import G from "./GestioUsuaris.js";
 
-function changeCategory(id) {
-	category = id;
-	showCategory();
+let afegirButton = document.getElementById("afegirButton");
+let carregarButton = document.getElementById("carregarUsuaris")
+let gestio = new G();
+
+afegirButton.addEventListener("submit", function(event) {
+	event.preventDefault();
+	let name = document.getElementById("nomPlace")
+	let email = document.getElementById("emailPlace")
+	gestio.addUser(name.value, email.value);
+	name.value = "";
+	email.value = "";
+
+
+	carregarUsuaris()
+})
+
+function carregarUsuaris() {
+	let cadenaUsuaris = gestio.printUsers();
+	let total = document.getElementById("llistaUsuaris")
+	total.innerHTML = "";
+	cadenaUsuaris.forEach((valor, index) => {
+		
+		let li = document.createElement("li");
+		let p = document.createElement("p");
+		let button = document.createElement("button");
+
+		p.classList.add("text-instancia");
+		li.classList.add("instancia", "flex");
+		button.classList.add("eliminar-button");
+
+		p.textContent = valor;
+		button.textContent = "-";
+
+		button.addEventListener("click", function() {
+			gestio.delUser(gestio.llistaUsuaris[index].nom);
+			carregarUsuaris();
+		})
+
+		let done = false;
+
+		li.appendChild(p);
+		li.appendChild(button);
+
+		total.appendChild(li);
+	})
 }
 
-function deleteCategory() {
-	const tasksPlace = document.getElementById("tasksPlace");
-	tasksPlace.innerHTML = "";
-	for (let i = tasks.length - 1; i >= 0; i--) {
-		if (tasks[i].category == category) {
-			tasks.splice(i, 1);
-		}
-	}
-}
 
-function makeTask(text,category) {
-	return {
-		text: text,
-		done: false,
-		category: category
-	}
-}
+carregarButton.addEventListener("click", function() {
+	let cadenaUsuaris = gestio.printUsers();
+	let total = document.getElementById("llistaUsuaris")
+	total.innerHTML = "";
+	cadenaUsuaris.forEach((valor, index) => {
+		
+		let li = document.createElement("li");
+		let p = document.createElement("p");
+		let button = document.createElement("button");
 
-function showCategory() {
+		p.classList.add("text-instancia");
+		li.classList.add("instancia", "flex");
+		button.classList.add("eliminar-button");
 
-	const tasksPlace = document.getElementById("tasksPlace");
-	tasksPlace.innerHTML = "";
+		p.textContent = valor;
+		button.textContent = "-";
 
-	for (let i = 0; i < tasks.length; i++) {
-		if (tasks[i].category == category) {
-
-			text = tasks[i].text
-
-			const article = document.createElement("article");
-			const div = document.createElement("div");
-			const button = document.createElement("button");
-			const input = document.createElement("input");
-			const p = document.createElement("p");
-			const img = document.createElement("img")
-
-			input.type = "checkbox";
-			input.classList.add("check-button");
-			p.classList.add("task-name");
-			p.textContent = tasks[i].text
-			div.classList.add("basic-task", "flex", "flex-align-center");
-			img.src = "storage/delete.png";
-			button.classList.add("delete-button");
-			article.classList.add("flex");
-
-			button.addEventListener("click", function() {
-				article.remove();
-				tasks.splice(tasks.findIndex(u => u.nombre === text), 1);
-			})
-
-			input.addEventListener("click", function() {
-				if (this.checked) {
-					p.style.textDecoration = "line-through";
-					div.classList.add("done-task");
-					button.classList.add("done-delete-button");
-					tasks[i].done = true;
-				} else {
-					p.style.textDecoration = "none";
-					div.classList.remove("done-task");
-					button.classList.remove("done-delete-button");
-					tasks[i].done = false;
-				}
-			})
-
-			if (tasks[i].done) {
-				p.style.textDecoration = "line-through";
-				div.classList.add("done-task");
-				button.classList.add("done-delete-button");
-				input.checked = true;
-			} else {
-				p.style.textDecoration = "none";
-				div.classList.remove("done-task");
-				button.classList.remove("done-delete-button");
+		button.addEventListener("click", function(event) {
+			if (!done) {
+				gestio.delUser(gestio.llistaUsuaris[index].nom);
+				p.style.textDecoration = "line-through"
+				done = true;
 			}
+		})
 
-			div.appendChild(input);
-			div.appendChild(p);
-			button.appendChild(img);
-			article.appendChild(div);
-			article.appendChild(button);
-			tasksPlace.appendChild(article);
-		}
-	}
-}
+		let done = false;
 
-function deleteTask() {
-	article.remove();
-	tasks.splice(i, 1);
-}
+		li.appendChild(p);
+		li.appendChild(button);
 
-function addTask() {
-	let input = document.getElementById("newTask").value;
-	let isRepeated = false;
+		total.appendChild(li);
+	})
+})
 
-	if (input == "") {
-		return;
-	}
-
-	for (let i = 0; i < tasks.length; i++) {
-		if (input.toUpperCase() == tasks[i].text.toUpperCase() && tasks[i].category == category) {
-			alert("Repeated task!");
-			isRepeated = true;
-			break;
-		}
-	}
-
-	if (!isRepeated) {
-		tasks.push(makeTask(input, category));
-		showCategory();
-	}
-}
